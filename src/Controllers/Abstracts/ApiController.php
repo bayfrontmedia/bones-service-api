@@ -416,8 +416,26 @@ abstract class ApiController extends Controller
     protected function validateHeaders(array $rules = []): void
     {
 
+        /*
+         * Request headers are stored with lowercase keys,
+         * so look up each rule's header case-insensitively
+         * while keeping the rule's key for error messages.
+         */
+
+        $headers = [];
+
+        foreach (array_keys($rules) as $name) {
+
+            $value = $this->request->getHeader((string)$name);
+
+            if ($value !== null) {
+                $headers[$name] = $value;
+            }
+
+        }
+
         $validator = new Validator();
-        $validator->validate($this->request->getHeaders(), $rules, false, true);
+        $validator->validate($headers, $rules, false, true);
 
         if (!$validator->isValid()) {
 

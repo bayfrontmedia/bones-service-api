@@ -19,6 +19,7 @@ use Bayfront\BonesService\Orm\Exceptions\UnexpectedException;
 use Bayfront\BonesService\Rbac\Models\TenantRolesModel;
 use Bayfront\BonesService\Rbac\Models\TenantUserRolesModel;
 use Bayfront\BonesService\Rbac\Models\TenantUsersModel;
+use Bayfront\HttpRequest\Request;
 
 class TenantUserRoles extends PrivateApiController implements CrudControllerInterface
 {
@@ -93,7 +94,9 @@ class TenantUserRoles extends PrivateApiController implements CrudControllerInte
             'tenant_user' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         $this->validateTenantUserExists($this->tenantUsersModel, $params['tenant'], $params['tenant_user']);
 
@@ -109,7 +112,7 @@ class TenantUserRoles extends PrivateApiController implements CrudControllerInte
             throw new ApiServiceException($e->getMessage());
         }
 
-        $collection = $this->listTenantUserResources($this->tenantUserRolesModel, $params['tenant_user']);
+        $collection = $this->listTenantUserResources($this->tenantUserRolesModel, $params['tenant_user'], $query);
 
         $this->respond(200, TenantUserRoleCollection::create($collection['list'], $collection['config']));
 
@@ -132,7 +135,9 @@ class TenantUserRoles extends PrivateApiController implements CrudControllerInte
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getFieldParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getFieldParserRules(), false, $query);
 
         $this->validateTenantUserExists($this->tenantUsersModel, $params['tenant'], $params['tenant_user']);
 
@@ -150,7 +155,7 @@ class TenantUserRoles extends PrivateApiController implements CrudControllerInte
             throw new ApiServiceException($e->getMessage());
         }
 
-        $resource = $this->readResource($this->tenantUserRolesModel, $params['id']);
+        $resource = $this->readResource($this->tenantUserRolesModel, $params['id'], $query);
 
         $this->respond(200, TenantUserRoleResource::create($resource));
 

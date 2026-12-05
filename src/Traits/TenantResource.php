@@ -8,6 +8,7 @@ use Bayfront\BonesService\Api\Exceptions\Http\NotFoundException;
 use Bayfront\BonesService\Orm\Exceptions\UnexpectedException;
 use Bayfront\BonesService\Orm\Models\ResourceModel;
 use Bayfront\BonesService\Rbac\Models\TenantsModel;
+use Bayfront\HttpRequest\Request;
 
 trait TenantResource
 {
@@ -85,11 +86,12 @@ trait TenantResource
      *
      * @param ResourceModel $resourceModel
      * @param string $tenant_id (With database column of "tenant")
+     * @param array $query (URL query parameters as an associative array, e.g. $_GET)
      * @return array (Array returned from listResources method)
      * @throws ApiServiceException
      * @throws BadRequestException
      */
-    protected function listTenantResources(ResourceModel $resourceModel, string $tenant_id): array
+    protected function listTenantResources(ResourceModel $resourceModel, string $tenant_id, array $query = []): array
     {
 
         $query_filter = [
@@ -100,7 +102,7 @@ trait TenantResource
             ]
         ];
 
-        return $this->listResources($resourceModel, $query_filter);
+        return $this->listResources($resourceModel, $query_filter, $query);
 
     }
 

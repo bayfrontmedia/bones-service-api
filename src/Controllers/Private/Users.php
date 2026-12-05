@@ -29,6 +29,7 @@ use Bayfront\BonesService\Rbac\Models\TenantsModel;
 use Bayfront\BonesService\Rbac\Models\TenantUsersModel;
 use Bayfront\BonesService\Rbac\Models\UsersModel;
 use Bayfront\BonesService\Rbac\Models\UserTokensModel;
+use Bayfront\HttpRequest\Request;
 
 class Users extends PrivateApiController implements CrudControllerInterface
 {
@@ -101,7 +102,7 @@ class Users extends PrivateApiController implements CrudControllerInterface
             'tenant' => 'required|uuid'
         ]);
 
-        //$this->validateQuery($this->getQueryParserRules());
+        //$this->validateQuery($this->getQueryParserRules(), false, Request::getQuery());
 
         try {
 
@@ -154,11 +155,13 @@ class Users extends PrivateApiController implements CrudControllerInterface
     public function list(array $params): void
     {
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         $this->validateIsAdmin($this->user);
 
-        $collection = $this->listResources($this->usersModel);
+        $collection = $this->listResources($this->usersModel, [], $query);
 
         $this->respond(200, UserCollection::create($collection['list'], $collection['config']));
 
@@ -178,13 +181,15 @@ class Users extends PrivateApiController implements CrudControllerInterface
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getFieldParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getFieldParserRules(), false, $query);
 
         if (!$this->user->isAdmin() && $params['id'] !== $this->user->getId()) {
             throw new ForbiddenException();
         }
 
-        $resource = $this->readResource($this->usersModel, $params['id']);
+        $resource = $this->readResource($this->usersModel, $params['id'], $query);
 
         $this->respond(200, UserResource::create($resource));
 
@@ -317,7 +322,9 @@ class Users extends PrivateApiController implements CrudControllerInterface
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         if (!$this->user->isAdmin() && $this->user->getId() != $params['id']) {
             throw new ForbiddenException();
@@ -339,7 +346,7 @@ class Users extends PrivateApiController implements CrudControllerInterface
             ]
         ];
 
-        $collection = $this->listResources($tenantInvitationsModel, $query_filter);
+        $collection = $this->listResources($tenantInvitationsModel, $query_filter, $query);
 
         $this->respond(200, TenantInvitationCollection::create($collection['list'], $collection['config']));
 
@@ -402,7 +409,9 @@ class Users extends PrivateApiController implements CrudControllerInterface
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         if (!$this->user->isAdmin() && $this->user->getId() != $params['id']) {
             throw new ForbiddenException();
@@ -464,7 +473,7 @@ class Users extends PrivateApiController implements CrudControllerInterface
 
         }
 
-        $collection = $this->listResources($tenantsModel, $query_filter);
+        $collection = $this->listResources($tenantsModel, $query_filter, $query);
 
         $this->respond(200, TenantCollection::create($collection['list'], $collection['config']));
 

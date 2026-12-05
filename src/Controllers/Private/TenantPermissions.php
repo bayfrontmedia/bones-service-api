@@ -22,6 +22,7 @@ use Bayfront\BonesService\Orm\Utilities\Parsers\QueryParser;
 use Bayfront\BonesService\Rbac\Models\TenantPermissionsModel;
 use Bayfront\BonesService\Rbac\Models\TenantRolePermissionsModel;
 use Bayfront\BonesService\Rbac\Models\TenantRolesModel;
+use Bayfront\HttpRequest\Request;
 
 class TenantPermissions extends PrivateApiController implements CrudControllerInterface
 {
@@ -80,7 +81,9 @@ class TenantPermissions extends PrivateApiController implements CrudControllerIn
             'tenant' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         if (!$this->user->isAdmin()) {
             $this->validateHasPermissions($this->user, $params['tenant'], [
@@ -96,7 +99,7 @@ class TenantPermissions extends PrivateApiController implements CrudControllerIn
             ]
         ];
 
-        $collection = $this->listResources($this->tenantPermissionsModel, $query_filter);
+        $collection = $this->listResources($this->tenantPermissionsModel, $query_filter, $query);
 
         $this->respond(200, TenantPermissionCollection::create($collection['list'], $collection['config']));
 
@@ -118,7 +121,9 @@ class TenantPermissions extends PrivateApiController implements CrudControllerIn
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getFieldParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getFieldParserRules(), false, $query);
 
         if (!$this->user->isAdmin()) {
             $this->validateHasPermissions($this->user, $params['tenant'], [
@@ -138,7 +143,7 @@ class TenantPermissions extends PrivateApiController implements CrudControllerIn
             throw new NotFoundException();
         }
 
-        $resource = $this->readResource($this->tenantPermissionsModel, $params['id']);
+        $resource = $this->readResource($this->tenantPermissionsModel, $params['id'], $query);
 
         $this->respond(200, TenantPermissionResouce::create($resource));
 
@@ -195,7 +200,9 @@ class TenantPermissions extends PrivateApiController implements CrudControllerIn
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         // Ensure tenant permission exists
 
@@ -246,7 +253,7 @@ class TenantPermissions extends PrivateApiController implements CrudControllerIn
             ]
         ];
 
-        $collection = $this->listResources($tenantRolesModel, $query_filter);
+        $collection = $this->listResources($tenantRolesModel, $query_filter, $query);
 
         $this->respond(200, TenantRoleCollection::create($collection['list'], $collection['config']));
 

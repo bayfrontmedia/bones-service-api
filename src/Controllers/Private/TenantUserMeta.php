@@ -18,6 +18,7 @@ use Bayfront\BonesService\Orm\Exceptions\OrmServiceException;
 use Bayfront\BonesService\Orm\Exceptions\UnexpectedException;
 use Bayfront\BonesService\Rbac\Models\TenantUserMetaModel;
 use Bayfront\BonesService\Rbac\Models\TenantUsersModel;
+use Bayfront\HttpRequest\Request;
 
 class TenantUserMeta extends PrivateApiController implements CrudControllerInterface
 {
@@ -204,13 +205,15 @@ class TenantUserMeta extends PrivateApiController implements CrudControllerInter
             'tenant_user' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         $this->validateTenantUserExists($this->tenantUsersModel, $params['tenant'], $params['tenant_user']);
 
         $this->validateCanRead($params['tenant'], $params['tenant_user']);
 
-        $collection = $this->listTenantUserResources($this->tenantUserMetaModel, $params['tenant_user']);
+        $collection = $this->listTenantUserResources($this->tenantUserMetaModel, $params['tenant_user'], $query);
 
         $this->respond(200, TenantUserMetaCollection::create($collection['list'], $collection['config']));
 
@@ -232,7 +235,9 @@ class TenantUserMeta extends PrivateApiController implements CrudControllerInter
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getFieldParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getFieldParserRules(), false, $query);
 
         $this->validateTenantUserExists($this->tenantUsersModel, $params['tenant'], $params['tenant_user']);
 
@@ -240,7 +245,7 @@ class TenantUserMeta extends PrivateApiController implements CrudControllerInter
 
         $this->validateCanRead($params['tenant'], $params['tenant_user']);
 
-        $resource = $this->readResource($this->tenantUserMetaModel, $params['id']);
+        $resource = $this->readResource($this->tenantUserMetaModel, $params['id'], $query);
 
         $this->respond(200, TenantUserMetaResource::create($resource));
 

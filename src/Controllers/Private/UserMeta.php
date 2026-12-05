@@ -17,6 +17,7 @@ use Bayfront\BonesService\Api\Traits\UsesResourceModel;
 use Bayfront\BonesService\Orm\Exceptions\OrmServiceException;
 use Bayfront\BonesService\Rbac\Models\UserMetaModel;
 use Bayfront\BonesService\Rbac\Models\UsersModel;
+use Bayfront\HttpRequest\Request;
 
 class UserMeta extends PrivateApiController implements CrudControllerInterface
 {
@@ -120,7 +121,9 @@ class UserMeta extends PrivateApiController implements CrudControllerInterface
             'user' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         $this->validateUserExists(new UsersModel($this->rbacService), $params['user']);
 
@@ -136,7 +139,7 @@ class UserMeta extends PrivateApiController implements CrudControllerInterface
             ]
         ];
 
-        $collection = $this->listResources($this->userMetaModel, $query_filter);
+        $collection = $this->listResources($this->userMetaModel, $query_filter, $query);
 
         $this->respond(200, UserMetaCollection::create($collection['list'], $collection['config']));
 
@@ -157,7 +160,9 @@ class UserMeta extends PrivateApiController implements CrudControllerInterface
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getFieldParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getFieldParserRules(), false, $query);
 
         $this->validateUserResourceExists($this->userMetaModel, $params['user'], $params['id']);
 
@@ -165,7 +170,7 @@ class UserMeta extends PrivateApiController implements CrudControllerInterface
             throw new ForbiddenException();
         }
 
-        $resource = $this->readResource($this->userMetaModel, $params['id']);
+        $resource = $this->readResource($this->userMetaModel, $params['id'], $query);
 
         $this->respond(200, UserMetaResource::create($resource));
 

@@ -19,6 +19,7 @@ use Bayfront\BonesService\Orm\Exceptions\DoesNotExistException;
 use Bayfront\BonesService\Orm\Exceptions\InvalidRequestException;
 use Bayfront\BonesService\Orm\Exceptions\UnexpectedException;
 use Bayfront\BonesService\Rbac\Models\TenantInvitationsModel;
+use Bayfront\HttpRequest\Request;
 
 class TenantInvitations extends PrivateApiController implements CrudControllerInterface
 {
@@ -81,7 +82,9 @@ class TenantInvitations extends PrivateApiController implements CrudControllerIn
             'tenant' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         $this->validateTenantExists($params['tenant']);
 
@@ -98,7 +101,7 @@ class TenantInvitations extends PrivateApiController implements CrudControllerIn
             ]
         ];
 
-        $collection = $this->listResources($this->tenantInvitationsModel, $query_filter);
+        $collection = $this->listResources($this->tenantInvitationsModel, $query_filter, $query);
 
         $this->respond(200, TenantInvitationCollection::create($collection['list'], $collection['config']));
 
@@ -119,7 +122,9 @@ class TenantInvitations extends PrivateApiController implements CrudControllerIn
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getFieldParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getFieldParserRules(), false, $query);
 
         $this->validateTenantResourceExists($this->tenantInvitationsModel, $params['tenant'], $params['id']);
 
@@ -128,7 +133,7 @@ class TenantInvitations extends PrivateApiController implements CrudControllerIn
             'tenant_roles:read'
         ]);
 
-        $resource = $this->readResource($this->tenantInvitationsModel, $params['id']);
+        $resource = $this->readResource($this->tenantInvitationsModel, $params['id'], $query);
 
         $this->respond(200, TenantInvitationResource::create($resource));
 

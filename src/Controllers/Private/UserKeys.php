@@ -16,6 +16,7 @@ use Bayfront\BonesService\Api\Traits\UserResource;
 use Bayfront\BonesService\Api\Traits\UsesResourceModel;
 use Bayfront\BonesService\Rbac\Models\UserKeysModel;
 use Bayfront\BonesService\Rbac\Models\UsersModel;
+use Bayfront\HttpRequest\Request;
 
 class UserKeys extends PrivateApiController implements CrudControllerInterface
 {
@@ -78,7 +79,9 @@ class UserKeys extends PrivateApiController implements CrudControllerInterface
             'user' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         $this->validateUserExists(new UsersModel($this->rbacService), $params['user']);
 
@@ -94,7 +97,7 @@ class UserKeys extends PrivateApiController implements CrudControllerInterface
             ]
         ];
 
-        $collection = $this->listResources($this->userKeysModel, $query_filter);
+        $collection = $this->listResources($this->userKeysModel, $query_filter, $query);
 
         $this->respond(200, UserKeyCollection::create($collection['list'], $collection['config']));
 
@@ -115,7 +118,9 @@ class UserKeys extends PrivateApiController implements CrudControllerInterface
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getFieldParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getFieldParserRules(), false, $query);
 
         $this->validateUserResourceExists($this->userKeysModel, $params['user'], $params['id']);
 
@@ -123,7 +128,7 @@ class UserKeys extends PrivateApiController implements CrudControllerInterface
             throw new ForbiddenException();
         }
 
-        $resource = $this->readResource($this->userKeysModel, $params['id']);
+        $resource = $this->readResource($this->userKeysModel, $params['id'], $query);
 
         $this->respond(200, UserKeyResource::create($resource));
 

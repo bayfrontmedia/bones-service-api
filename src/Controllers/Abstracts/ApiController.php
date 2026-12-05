@@ -373,13 +373,16 @@ abstract class ApiController extends Controller
      *
      * @param array $rules
      * @param bool $allow_other (Allow other keys not defined in rules)
+     * @param array|null $query (URL query parameters as an associative array, e.g. $_GET. If NULL, Request::getQuery() is used)
      * @return void
      * @throws BadRequestException
      */
-    protected function validateQuery(array $rules = [], bool $allow_other = false): void
+    protected function validateQuery(array $rules = [], bool $allow_other = false, ?array $query = null): void
     {
 
-        $query = Request::getQuery();
+        if ($query === null) {
+            $query = Request::getQuery();
+        }
 
         if (!empty($rules) && $allow_other === false) {
             if (!empty(Arr::except($query, array_keys($rules)))) {

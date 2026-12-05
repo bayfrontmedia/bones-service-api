@@ -16,6 +16,7 @@ use Bayfront\BonesService\Api\Traits\TenantResource;
 use Bayfront\BonesService\Api\Traits\UsesResourceModel;
 use Bayfront\BonesService\Orm\Exceptions\OrmServiceException;
 use Bayfront\BonesService\Rbac\Models\TenantMetaModel;
+use Bayfront\HttpRequest\Request;
 
 class TenantMeta extends PrivateApiController implements CrudControllerInterface
 {
@@ -119,7 +120,9 @@ class TenantMeta extends PrivateApiController implements CrudControllerInterface
             'tenant' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         $this->validateTenantExists($params['tenant']);
 
@@ -127,7 +130,7 @@ class TenantMeta extends PrivateApiController implements CrudControllerInterface
             'tenant_meta:read'
         ]);
 
-        $collection = $this->listTenantResources($this->tenantMetaModel, $params['tenant']);
+        $collection = $this->listTenantResources($this->tenantMetaModel, $params['tenant'], $query);
 
         $this->respond(200, TenantMetaCollection::create($collection['list'], $collection['config']));
 
@@ -148,7 +151,9 @@ class TenantMeta extends PrivateApiController implements CrudControllerInterface
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getFieldParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getFieldParserRules(), false, $query);
 
         $this->validateTenantResourceExists($this->tenantMetaModel, $params['tenant'], $params['id']);
 
@@ -156,7 +161,7 @@ class TenantMeta extends PrivateApiController implements CrudControllerInterface
             'tenant_meta:read'
         ]);
 
-        $resource = $this->readResource($this->tenantMetaModel, $params['id']);
+        $resource = $this->readResource($this->tenantMetaModel, $params['id'], $query);
 
         $this->respond(200, TenantMetaResource::create($resource));
 

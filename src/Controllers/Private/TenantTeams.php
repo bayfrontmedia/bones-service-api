@@ -23,6 +23,7 @@ use Bayfront\BonesService\Orm\Utilities\Parsers\QueryParser;
 use Bayfront\BonesService\Rbac\Models\TenantTeamsModel;
 use Bayfront\BonesService\Rbac\Models\TenantUsersModel;
 use Bayfront\BonesService\Rbac\Models\TenantUserTeamsModel;
+use Bayfront\HttpRequest\Request;
 
 class TenantTeams extends PrivateApiController implements CrudControllerInterface
 {
@@ -90,7 +91,9 @@ class TenantTeams extends PrivateApiController implements CrudControllerInterfac
             'tenant' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         $this->validateTenantExists($params['tenant']);
 
@@ -129,7 +132,7 @@ class TenantTeams extends PrivateApiController implements CrudControllerInterfac
             throw new ApiServiceException($e->getMessage());
         }
 
-        $collection = $this->listResources($this->tenantTeamsModel, $query_filter);
+        $collection = $this->listResources($this->tenantTeamsModel, $query_filter, $query);
 
         $this->respond(200, TenantTeamCollection::create($collection['list'], $collection['config']));
 
@@ -176,13 +179,15 @@ class TenantTeams extends PrivateApiController implements CrudControllerInterfac
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getFieldParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getFieldParserRules(), false, $query);
 
         $this->validateTenantResourceExists($this->tenantTeamsModel, $params['tenant'], $params['id']);
 
         $this->validateCanRead($params['tenant'], $params['id']);
 
-        $resource = $this->readResource($this->tenantTeamsModel, $params['id']);
+        $resource = $this->readResource($this->tenantTeamsModel, $params['id'], $query);
 
         $this->respond(200, TenantTeamResource::create($resource));
 
@@ -268,7 +273,9 @@ class TenantTeams extends PrivateApiController implements CrudControllerInterfac
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         // Ensure tenant team exists
 
@@ -317,7 +324,7 @@ class TenantTeams extends PrivateApiController implements CrudControllerInterfac
             ]
         ];
 
-        $collection = $this->listResources($tenantUsersModel, $query_filter);
+        $collection = $this->listResources($tenantUsersModel, $query_filter, $query);
 
         $this->respond(200, TenantUserCollection::create($collection['list'], $collection['config']));
 

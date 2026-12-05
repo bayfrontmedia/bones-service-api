@@ -16,6 +16,7 @@ use Bayfront\BonesService\Api\Schemas\TenantResource;
 use Bayfront\BonesService\Api\Traits\UsesResourceModel;
 use Bayfront\BonesService\Orm\Exceptions\UnexpectedException;
 use Bayfront\BonesService\Rbac\Models\TenantsModel;
+use Bayfront\HttpRequest\Request;
 use Bayfront\StringHelpers\Str;
 use Bayfront\Validator\Validator;
 
@@ -146,7 +147,9 @@ class Tenants extends PrivateApiController implements CrudControllerInterface
          * Users can always read tenants they belong to.
          */
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         $query_filter = [];
 
@@ -168,7 +171,7 @@ class Tenants extends PrivateApiController implements CrudControllerInterface
 
         }
 
-        $collection = $this->listResources($this->tenantsModel, $query_filter);
+        $collection = $this->listResources($this->tenantsModel, $query_filter, $query);
 
         $this->respond(200, TenantCollection::create($collection['list'], $collection['config']));
 
@@ -188,7 +191,9 @@ class Tenants extends PrivateApiController implements CrudControllerInterface
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getFieldParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getFieldParserRules(), false, $query);
 
         try {
 
@@ -200,7 +205,7 @@ class Tenants extends PrivateApiController implements CrudControllerInterface
             throw new ApiServiceException($e->getMessage());
         }
 
-        $resource = $this->readResource($this->tenantsModel, $params['id']);
+        $resource = $this->readResource($this->tenantsModel, $params['id'], $query);
 
         $this->respond(200, TenantResource::create($resource));
 

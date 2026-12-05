@@ -22,6 +22,7 @@ use Bayfront\BonesService\Orm\Utilities\Parsers\QueryParser;
 use Bayfront\BonesService\Rbac\Models\PermissionsModel;
 use Bayfront\BonesService\Rbac\Models\TenantPermissionsModel;
 use Bayfront\BonesService\Rbac\Models\TenantsModel;
+use Bayfront\HttpRequest\Request;
 
 class Permissions extends PrivateApiController implements CrudControllerInterface
 {
@@ -76,11 +77,13 @@ class Permissions extends PrivateApiController implements CrudControllerInterfac
     public function list(array $params): void
     {
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         $this->validateIsAdmin($this->user);
 
-        $collection = $this->listResources($this->permissionsModel);
+        $collection = $this->listResources($this->permissionsModel, [], $query);
 
         $this->respond(200, PermissionCollection::create($collection['list'], $collection['config']));
 
@@ -101,11 +104,13 @@ class Permissions extends PrivateApiController implements CrudControllerInterfac
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getFieldParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getFieldParserRules(), false, $query);
 
         $this->validateIsAdmin($this->user);
 
-        $resource = $this->readResource($this->permissionsModel, $params['id']);
+        $resource = $this->readResource($this->permissionsModel, $params['id'], $query);
 
         $this->respond(200, PermissionResource::create($resource));
 
@@ -178,7 +183,9 @@ class Permissions extends PrivateApiController implements CrudControllerInterfac
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         $this->validateIsAdmin($this->user);
 
@@ -223,7 +230,7 @@ class Permissions extends PrivateApiController implements CrudControllerInterfac
             ]
         ];
 
-        $collection = $this->listResources($tenantsModel, $query_filter);
+        $collection = $this->listResources($tenantsModel, $query_filter, $query);
 
         $this->respond(200, TenantCollection::create($collection['list'], $collection['config']));
 

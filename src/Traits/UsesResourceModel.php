@@ -204,11 +204,10 @@ trait UsesResourceModel
      *
      * @param ResourceModel $resourceModel
      * @param array $query_filter (Additional filters to apply to query)
-     * @param array $query
+     * @param array $query (URL query parameters as an associative array, e.g. $_GET)
      * @return array
      * @throws ApiServiceException
      * @throws BadRequestException
-     * @throws UnexpectedException
      */
     protected function listResources(ResourceModel $resourceModel, array $query_filter = [], array $query = []): array
     {
@@ -281,6 +280,8 @@ trait UsesResourceModel
             $aggregate = $collection->getAggregate();
         } catch (InvalidRequestException $e) {
             throw new BadRequestException('Unable to list resource: Invalid request', 0, $e);
+        } catch (UnexpectedException $e) {
+            throw new ApiServiceException('Unable to list resource: Unexpected error', 0, $e);
         }
 
         $result = [
@@ -306,13 +307,13 @@ trait UsesResourceModel
      *
      * @param ResourceModel $resourceModel
      * @param mixed $primary_key_id
-     * @param array $query
+     * @param array $query (URL query parameters as an associative array, e.g. $_GET)
      * @return array
      * @throws ApiServiceException
      * @throws BadRequestException
      * @throws NotFoundException
      */
-    protected function readResource(ResourceModel $resourceModel, mixed $primary_key_id, array $query = []): array
+    protected function readResource(ResourceModel $resourceModel, mixed $primary_key_id, array $query): array
     {
 
         $parser = new FieldParser($query);

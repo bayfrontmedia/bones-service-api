@@ -17,6 +17,7 @@ use Bayfront\BonesService\Api\Traits\UsesResourceModel;
 use Bayfront\BonesService\Rbac\Models\TenantPermissionsModel;
 use Bayfront\BonesService\Rbac\Models\TenantRolePermissionsModel;
 use Bayfront\BonesService\Rbac\Models\TenantRolesModel;
+use Bayfront\HttpRequest\Request;
 
 class TenantRolePermissions extends PrivateApiController implements CrudControllerInterface
 {
@@ -91,7 +92,9 @@ class TenantRolePermissions extends PrivateApiController implements CrudControll
             'role' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         $this->validateTenantResourceExists($this->tenantRolesModel, $params['tenant'], $params['role']);
 
@@ -110,7 +113,7 @@ class TenantRolePermissions extends PrivateApiController implements CrudControll
             ]
         ];
 
-        $collection = $this->listResources($this->tenantRolePermissionsModel, $query_filter);
+        $collection = $this->listResources($this->tenantRolePermissionsModel, $query_filter, $query);
 
         $this->respond(200, TenantRolePermissionCollection::create($collection['list'], $collection['config']));
 
@@ -132,7 +135,9 @@ class TenantRolePermissions extends PrivateApiController implements CrudControll
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getFieldParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getFieldParserRules(), false, $query);
 
         $this->validateTenantResourceExists($this->tenantRolesModel, $params['tenant'], $params['role']);
 
@@ -153,7 +158,7 @@ class TenantRolePermissions extends PrivateApiController implements CrudControll
             ]);
         }
 
-        $resource = $this->readResource($this->tenantRolePermissionsModel, $params['id']);
+        $resource = $this->readResource($this->tenantRolePermissionsModel, $params['id'], $query);
 
         $this->respond(200, TenantRolePermissionResource::create($resource));
 

@@ -19,6 +19,7 @@ use Bayfront\BonesService\Orm\Exceptions\UnexpectedException;
 use Bayfront\BonesService\Rbac\Models\TenantTeamsModel;
 use Bayfront\BonesService\Rbac\Models\TenantUsersModel;
 use Bayfront\BonesService\Rbac\Models\TenantUserTeamsModel;
+use Bayfront\HttpRequest\Request;
 
 class TenantUserTeams extends PrivateApiController implements CrudControllerInterface
 {
@@ -93,7 +94,9 @@ class TenantUserTeams extends PrivateApiController implements CrudControllerInte
             'tenant_user' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         $this->validateTenantUserExists($this->tenantUsersModel, $params['tenant'], $params['tenant_user']);
 
@@ -109,7 +112,7 @@ class TenantUserTeams extends PrivateApiController implements CrudControllerInte
             throw new ApiServiceException($e->getMessage());
         }
 
-        $collection = $this->listTenantUserResources($this->tenantUserTeamsModel, $params['tenant_user']);
+        $collection = $this->listTenantUserResources($this->tenantUserTeamsModel, $params['tenant_user'], $query);
 
         $this->respond(200, TenantUserTeamCollection::create($collection['list'], $collection['config']));
 
@@ -131,7 +134,9 @@ class TenantUserTeams extends PrivateApiController implements CrudControllerInte
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getFieldParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getFieldParserRules(), false, $query);
 
         $this->validateTenantUserExists($this->tenantUsersModel, $params['tenant'], $params['tenant_user']);
 
@@ -149,7 +154,7 @@ class TenantUserTeams extends PrivateApiController implements CrudControllerInte
             throw new ApiServiceException($e->getMessage());
         }
 
-        $resource = $this->readResource($this->tenantUserTeamsModel, $params['id']);
+        $resource = $this->readResource($this->tenantUserTeamsModel, $params['id'], $query);
 
         $this->respond(200, TenantUserTeamResource::create($resource));
 

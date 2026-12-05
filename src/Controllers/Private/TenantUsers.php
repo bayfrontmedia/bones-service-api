@@ -26,6 +26,7 @@ use Bayfront\BonesService\Rbac\Models\TenantsModel;
 use Bayfront\BonesService\Rbac\Models\TenantUserRolesModel;
 use Bayfront\BonesService\Rbac\Models\TenantUsersModel;
 use Bayfront\BonesService\Rbac\Models\UsersModel;
+use Bayfront\HttpRequest\Request;
 
 class TenantUsers extends PrivateApiController implements CrudControllerInterface
 {
@@ -85,7 +86,9 @@ class TenantUsers extends PrivateApiController implements CrudControllerInterfac
             'tenant' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         $this->validateTenantExists($params['tenant']);
 
@@ -107,7 +110,7 @@ class TenantUsers extends PrivateApiController implements CrudControllerInterfac
             ]
         ];
 
-        $collection = $this->listResources($this->tenantUsersModel, $query_filter);
+        $collection = $this->listResources($this->tenantUsersModel, $query_filter, $query);
 
         $this->respond(200, TenantUserCollection::create($collection['list'], $collection['config']));
 
@@ -128,7 +131,9 @@ class TenantUsers extends PrivateApiController implements CrudControllerInterfac
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getFieldParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getFieldParserRules(), false, $query);
 
         $this->validateTenantResourceExists($this->tenantUsersModel, $params['tenant'], $params['id']);
 
@@ -142,7 +147,7 @@ class TenantUsers extends PrivateApiController implements CrudControllerInterfac
             throw new ApiServiceException($e->getMessage());
         }
 
-        $resource = $this->readResource($this->tenantUsersModel, $params['id']);
+        $resource = $this->readResource($this->tenantUsersModel, $params['id'], $query);
 
         $this->respond(200, TenantUserResource::create($resource));
 
@@ -211,7 +216,7 @@ class TenantUsers extends PrivateApiController implements CrudControllerInterfac
             ]
         ];
 
-        $collection = $this->listResources($tenantPermissionsModel, $query_filter);
+        $collection = $this->listResources($tenantPermissionsModel, $query_filter, Request::getQuery());
 
         $this->respond(200, TenantPermissionCollection::create($collection['list'], $collection['config']));
 
@@ -235,7 +240,9 @@ class TenantUsers extends PrivateApiController implements CrudControllerInterfac
             'id' => 'required|uuid'
         ]);
 
-        $this->validateQuery($this->getQueryParserRules());
+        $query = Request::getQuery();
+
+        $this->validateQuery($this->getQueryParserRules(), false, $query);
 
         // Ensure tenant user exists
 
@@ -292,7 +299,7 @@ class TenantUsers extends PrivateApiController implements CrudControllerInterfac
                         'eq' => $params['tenant']
                     ]
                 ]
-            ]);
+            ], $query);
 
         } else {
 
@@ -360,7 +367,7 @@ class TenantUsers extends PrivateApiController implements CrudControllerInterfac
                 ]
             ];
 
-            $collection = $this->listResources($tenantPermissionsModel, $query_filter);
+            $collection = $this->listResources($tenantPermissionsModel, $query_filter, $query);
 
         }
 

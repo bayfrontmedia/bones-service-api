@@ -5,7 +5,6 @@ namespace Bayfront\BonesService\Api\Controllers\Abstracts;
 use Bayfront\BonesService\Api\ApiService;
 use Bayfront\BonesService\Api\Exceptions\ApiServiceException;
 use Bayfront\BonesService\Api\Exceptions\Http\TooManyRequestsException;
-use Bayfront\HttpRequest\Request;
 
 abstract class AuthApiController extends ApiController
 {
@@ -22,7 +21,7 @@ abstract class AuthApiController extends ApiController
         // Rate limit
 
         if ((int)$this->apiService->getConfig('rate_limit.auth', 0) > 0) {
-            $this->enforceRateLimit(md5('auth-' . Request::getIp()), (int)$this->apiService->getConfig('rate_limit.auth'));
+            $this->enforceRateLimit(md5('auth-' . $this->request->getIp()), (int)$this->apiService->getConfig('rate_limit.auth'));
         }
 
         $this->events->doEvent('api.controller.auth', $this);

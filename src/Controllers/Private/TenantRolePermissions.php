@@ -17,7 +17,6 @@ use Bayfront\BonesService\Api\Traits\UsesResourceModel;
 use Bayfront\BonesService\Rbac\Models\TenantPermissionsModel;
 use Bayfront\BonesService\Rbac\Models\TenantRolePermissionsModel;
 use Bayfront\BonesService\Rbac\Models\TenantRolesModel;
-use Bayfront\HttpRequest\Request;
 
 class TenantRolePermissions extends PrivateApiController implements CrudControllerInterface
 {
@@ -92,7 +91,7 @@ class TenantRolePermissions extends PrivateApiController implements CrudControll
             'role' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getQueryParserRules(), false, $query);
 
@@ -135,7 +134,7 @@ class TenantRolePermissions extends PrivateApiController implements CrudControll
             'id' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getFieldParserRules(), false, $query);
 

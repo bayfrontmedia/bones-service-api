@@ -5,7 +5,6 @@ namespace Bayfront\BonesService\Api\Controllers\Abstracts;
 use Bayfront\BonesService\Api\ApiService;
 use Bayfront\BonesService\Api\Exceptions\ApiServiceException;
 use Bayfront\BonesService\Api\Exceptions\Http\TooManyRequestsException;
-use Bayfront\HttpRequest\Request;
 
 abstract class PublicApiController extends ApiController
 {
@@ -22,7 +21,7 @@ abstract class PublicApiController extends ApiController
         // Rate limit
 
         if ((int)$this->apiService->getConfig('rate_limit.public', 0) > 0) {
-            $this->enforceRateLimit(md5('public-' . Request::getIp()), (int)$this->apiService->getConfig('rate_limit.public'));
+            $this->enforceRateLimit(md5('public-' . $this->request->getIp()), (int)$this->apiService->getConfig('rate_limit.public'));
         }
 
         $this->events->doEvent('api.controller.public', $this);

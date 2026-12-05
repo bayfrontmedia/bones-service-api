@@ -28,7 +28,6 @@ use Bayfront\BonesService\Rbac\Models\UserTokensModel;
 use Bayfront\CronScheduler\Cron;
 use Bayfront\CronScheduler\LabelExistsException;
 use Bayfront\CronScheduler\SyntaxException;
-use Bayfront\HttpRequest\Request;
 use Bayfront\HttpResponse\InvalidStatusCodeException;
 use Bayfront\HttpResponse\Response;
 use Bayfront\StringHelpers\Str;
@@ -124,7 +123,7 @@ class ApiServiceEvents extends EventSubscriber implements EventSubscriberInterfa
 
         foreach ($required_headers as $k => $v) {
 
-            if (Request::getHeader($k) !== $v) {
+            if ($this->apiService->request->getHeader($k) !== $v) {
                 throw new BadRequestException('Required header missing or invalid: ' . $k);
             }
 
@@ -146,7 +145,7 @@ class ApiServiceEvents extends EventSubscriber implements EventSubscriberInterfa
             return;
         }
 
-        if (!Request::isHttps() && in_array(App::environment(), $this->apiService->getConfig('request.https_env', []))) {
+        if (!$this->apiService->request->isHttps() && in_array(App::environment(), $this->apiService->getConfig('request.https_env', []))) {
             throw new NotAcceptableException('All requests must be made over HTTPS');
         }
 
@@ -170,7 +169,7 @@ class ApiServiceEvents extends EventSubscriber implements EventSubscriberInterfa
 
         if (!empty($whitelist)) {
 
-            $ip = Request::getIp();
+            $ip = $this->apiService->request->getIp();
 
             if (!in_array($ip, $whitelist)) {
                 throw new ForbiddenException('IP not allowed: ' . $ip);

@@ -22,7 +22,6 @@ use Bayfront\BonesService\Orm\Utilities\Parsers\QueryParser;
 use Bayfront\BonesService\Rbac\Models\PermissionsModel;
 use Bayfront\BonesService\Rbac\Models\TenantPermissionsModel;
 use Bayfront\BonesService\Rbac\Models\TenantsModel;
-use Bayfront\HttpRequest\Request;
 
 class Permissions extends PrivateApiController implements CrudControllerInterface
 {
@@ -77,7 +76,7 @@ class Permissions extends PrivateApiController implements CrudControllerInterfac
     public function list(array $params): void
     {
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getQueryParserRules(), false, $query);
 
@@ -104,7 +103,7 @@ class Permissions extends PrivateApiController implements CrudControllerInterfac
             'id' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getFieldParserRules(), false, $query);
 
@@ -183,7 +182,7 @@ class Permissions extends PrivateApiController implements CrudControllerInterfac
             'id' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getQueryParserRules(), false, $query);
 

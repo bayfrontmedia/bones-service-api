@@ -23,7 +23,6 @@ use Bayfront\BonesService\Orm\Utilities\Parsers\QueryParser;
 use Bayfront\BonesService\Rbac\Models\TenantTeamsModel;
 use Bayfront\BonesService\Rbac\Models\TenantUsersModel;
 use Bayfront\BonesService\Rbac\Models\TenantUserTeamsModel;
-use Bayfront\HttpRequest\Request;
 
 class TenantTeams extends PrivateApiController implements CrudControllerInterface
 {
@@ -91,7 +90,7 @@ class TenantTeams extends PrivateApiController implements CrudControllerInterfac
             'tenant' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getQueryParserRules(), false, $query);
 
@@ -179,7 +178,7 @@ class TenantTeams extends PrivateApiController implements CrudControllerInterfac
             'id' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getFieldParserRules(), false, $query);
 
@@ -273,7 +272,7 @@ class TenantTeams extends PrivateApiController implements CrudControllerInterfac
             'id' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getQueryParserRules(), false, $query);
 

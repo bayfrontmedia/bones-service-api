@@ -17,7 +17,6 @@ use Bayfront\BonesService\Api\Traits\UsesResourceModel;
 use Bayfront\BonesService\Orm\Exceptions\OrmServiceException;
 use Bayfront\BonesService\Rbac\Models\UserMetaModel;
 use Bayfront\BonesService\Rbac\Models\UsersModel;
-use Bayfront\HttpRequest\Request;
 
 class UserMeta extends PrivateApiController implements CrudControllerInterface
 {
@@ -121,7 +120,7 @@ class UserMeta extends PrivateApiController implements CrudControllerInterface
             'user' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getQueryParserRules(), false, $query);
 
@@ -160,7 +159,7 @@ class UserMeta extends PrivateApiController implements CrudControllerInterface
             'id' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getFieldParserRules(), false, $query);
 

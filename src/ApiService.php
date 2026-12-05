@@ -13,6 +13,7 @@ use Bayfront\BonesService\Api\Exceptions\ApiServiceException;
 use Bayfront\BonesService\Api\Filters\ApiServiceFilters;
 use Bayfront\BonesService\Rbac\RbacService;
 use Bayfront\CronScheduler\Cron;
+use Bayfront\HttpRequest\Request;
 use Bayfront\HttpResponse\Response;
 
 class ApiService extends Service
@@ -20,6 +21,7 @@ class ApiService extends Service
 
     public EventService $events;
     public FilterService $filters;
+    public Request $request;
     public Response $response;
     public RbacService $rbacService;
     protected array $config;
@@ -30,6 +32,7 @@ class ApiService extends Service
      *
      * @param EventService $events
      * @param FilterService $filters
+     * @param Request $request
      * @param Response $response
      * @param Cron $scheduler
      * @param RbacService $rbacService
@@ -37,10 +40,11 @@ class ApiService extends Service
      * @throws ApiServiceException
      */
 
-    public function __construct(EventService $events, FilterService $filters, Response $response, Cron $scheduler, RbacService $rbacService, array $config)
+    public function __construct(EventService $events, FilterService $filters, Request $request, Response $response, Cron $scheduler, RbacService $rbacService, array $config)
     {
         $this->events = $events;
         $this->filters = $filters;
+        $this->request = $request;
         $this->response = $response;
         $this->rbacService = $rbacService;
         $this->config = $config;

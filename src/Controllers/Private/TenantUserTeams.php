@@ -19,7 +19,6 @@ use Bayfront\BonesService\Orm\Exceptions\UnexpectedException;
 use Bayfront\BonesService\Rbac\Models\TenantTeamsModel;
 use Bayfront\BonesService\Rbac\Models\TenantUsersModel;
 use Bayfront\BonesService\Rbac\Models\TenantUserTeamsModel;
-use Bayfront\HttpRequest\Request;
 
 class TenantUserTeams extends PrivateApiController implements CrudControllerInterface
 {
@@ -94,7 +93,7 @@ class TenantUserTeams extends PrivateApiController implements CrudControllerInte
             'tenant_user' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getQueryParserRules(), false, $query);
 
@@ -134,7 +133,7 @@ class TenantUserTeams extends PrivateApiController implements CrudControllerInte
             'id' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getFieldParserRules(), false, $query);
 

@@ -29,7 +29,6 @@ use Bayfront\BonesService\Rbac\Models\TenantsModel;
 use Bayfront\BonesService\Rbac\Models\TenantUsersModel;
 use Bayfront\BonesService\Rbac\Models\UsersModel;
 use Bayfront\BonesService\Rbac\Models\UserTokensModel;
-use Bayfront\HttpRequest\Request;
 
 class Users extends PrivateApiController implements CrudControllerInterface
 {
@@ -102,7 +101,7 @@ class Users extends PrivateApiController implements CrudControllerInterface
             'tenant' => 'required|uuid'
         ]);
 
-        //$this->validateQuery($this->getQueryParserRules(), false, Request::getQuery());
+        //$this->validateQuery($this->getQueryParserRules(), false, $this->request->getQueryParams());
 
         try {
 
@@ -155,7 +154,7 @@ class Users extends PrivateApiController implements CrudControllerInterface
     public function list(array $params): void
     {
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getQueryParserRules(), false, $query);
 
@@ -181,7 +180,7 @@ class Users extends PrivateApiController implements CrudControllerInterface
             'id' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getFieldParserRules(), false, $query);
 
@@ -322,7 +321,7 @@ class Users extends PrivateApiController implements CrudControllerInterface
             'id' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getQueryParserRules(), false, $query);
 
@@ -409,7 +408,7 @@ class Users extends PrivateApiController implements CrudControllerInterface
             'id' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getQueryParserRules(), false, $query);
 

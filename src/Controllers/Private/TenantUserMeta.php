@@ -18,7 +18,6 @@ use Bayfront\BonesService\Orm\Exceptions\OrmServiceException;
 use Bayfront\BonesService\Orm\Exceptions\UnexpectedException;
 use Bayfront\BonesService\Rbac\Models\TenantUserMetaModel;
 use Bayfront\BonesService\Rbac\Models\TenantUsersModel;
-use Bayfront\HttpRequest\Request;
 
 class TenantUserMeta extends PrivateApiController implements CrudControllerInterface
 {
@@ -205,7 +204,7 @@ class TenantUserMeta extends PrivateApiController implements CrudControllerInter
             'tenant_user' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getQueryParserRules(), false, $query);
 
@@ -235,7 +234,7 @@ class TenantUserMeta extends PrivateApiController implements CrudControllerInter
             'id' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getFieldParserRules(), false, $query);
 

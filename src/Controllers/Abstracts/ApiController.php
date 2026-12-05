@@ -46,6 +46,7 @@ abstract class ApiController extends Controller
     public EventService $events;
     public FilterService $filters;
     public RbacService $rbacService;
+    public Request $request;
     public Response $response;
 
     public function __construct(ApiService $apiService)
@@ -54,6 +55,7 @@ abstract class ApiController extends Controller
         $this->events = $this->apiService->events;
         $this->filters = $this->apiService->filters;
         $this->rbacService = $this->apiService->rbacService;
+        $this->request = $this->apiService->request;
         $this->response = $this->apiService->response;
 
         parent::__construct($this->events); // Fires the bones.controller event
@@ -79,20 +81,20 @@ abstract class ApiController extends Controller
     protected function identifyUser(): User
     {
 
-        if ($this->apiService->getConfig('identity.token') === true && Request::hasHeader('Bearer')) {
+        if ($this->apiService->getConfig('identity.token') === true && $this->request->hasHeader('Bearer')) {
 
             $authenticator = new TokenAuthenticator($this->rbacService);
 
             try {
 
-                $user = $authenticator->authenticate(Request::getHeader('Bearer'), $authenticator::TOKEN_TYPE_ACCESS);
+                $user = $authenticator->authenticate($this->request->getHeader('Bearer', ''), $authenticator::TOKEN_TYPE_ACCESS);
 
                 $container = App::getContainer();
                 $container->set($user::class, $user);
                 $container->setAlias('user', $user::class);
 
                 if ($this->canImpersonateUser($user->isAdmin())) {
-                    return $this->impersonateUser(Request::getHeader('X-Impersonate-User'), $user);
+                    return $this->impersonateUser($this->request->getHeader('X-Impersonate-User', ''), $user);
                 }
 
                 return $user;
@@ -107,26 +109,26 @@ abstract class ApiController extends Controller
                 throw new ApiServiceException($e->getMessage());
             }
 
-        } else if ($this->apiService->getConfig('identity.key') === true && Request::hasHeader('X-Api-Key')) {
+        } else if ($this->apiService->getConfig('identity.key') === true && $this->request->hasHeader('X-Api-Key')) {
 
             $authenticator = new UserKeyAuthenticator($this->rbacService);
 
-            if (is_string(Request::getReferer())) {
-                $referer = Request::getReferer();
+            if ($this->request->getReferer() !== '') {
+                $referer = $this->request->getReferer();
             } else {
                 $referer = '';
             }
 
             try {
 
-                $user = $authenticator->authenticate(Request::getHeader('X-Api-Key'), Request::getIp(), $referer);
+                $user = $authenticator->authenticate($this->request->getHeader('X-Api-Key', ''), $this->request->getIp(), $referer);
 
                 $container = App::getContainer();
                 $container->set($user::class, $user);
                 $container->setAlias('user', $user::class);
 
                 if ($this->canImpersonateUser($user->isAdmin())) {
-                    return $this->impersonateUser(Request::getHeader('X-Impersonate-User'), $user);
+                    return $this->impersonateUser($this->request->getHeader('X-Impersonate-User', ''), $user);
                 }
 
                 return $user;
@@ -163,7 +165,7 @@ abstract class ApiController extends Controller
     {
 
         if ($this->apiService->getConfig('user.impersonation.enabled') !== true
-            || !Request::hasHeader('X-Impersonate-User')) {
+            || !$this->request->hasHeader('X-Impersonate-User')) {
             return false;
         }
 
@@ -373,7 +375,7 @@ abstract class ApiController extends Controller
      *
      * @param array $rules
      * @param bool $allow_other (Allow other keys not defined in rules)
-     * @param array|null $query (URL query parameters as an associative array, e.g. $_GET. If NULL, Request::getQuery() is used)
+     * @param array|null $query (URL query parameters as an associative array, e.g. $_GET. If NULL, $this->request->getQueryParams() is used)
      * @return void
      * @throws BadRequestException
      */
@@ -381,7 +383,7 @@ abstract class ApiController extends Controller
     {
 
         if ($query === null) {
-            $query = Request::getQuery();
+            $query = $this->request->getQueryParams();
         }
 
         if (!empty($rules) && $allow_other === false) {
@@ -415,7 +417,7 @@ abstract class ApiController extends Controller
     {
 
         $validator = new Validator();
-        $validator->validate(Request::getHeader(), $rules, false, true);
+        $validator->validate($this->request->getHeaders(), $rules, false, true);
 
         if (!$validator->isValid()) {
 
@@ -436,7 +438,7 @@ abstract class ApiController extends Controller
      */
     protected function validateHasBody(): void
     {
-        if (Request::getBody() == '') {
+        if ($this->request->getBody() == '') {
             throw new BadRequestException('Unable to validate body: Missing content');
         }
     }
@@ -537,11 +539,7 @@ abstract class ApiController extends Controller
     protected function getPostData(array $rules = [], bool $allow_other = false, array $cast_fields = []): array
     {
 
-        $data = Request::getPost();
-
-        if (!is_array($data)) {
-            throw new BadRequestException('Unable to validate POST data: Invalid or missing data');
-        }
+        $data = $this->request->getPostParams();
 
         foreach ($cast_fields as $field => $cast) {
 
@@ -580,7 +578,7 @@ abstract class ApiController extends Controller
     protected function getFormEncodedBody(array $rules = [], bool $allow_other = false): array
     {
 
-        $keys = explode('&', Request::getBody());
+        $keys = explode('&', $this->request->getBody());
 
         $body = [];
 
@@ -609,7 +607,7 @@ abstract class ApiController extends Controller
     protected function getJsonBody(array $rules = [], bool $allow_other = false): array
     {
 
-        $body = json_decode(Request::getBody(), true);
+        $body = json_decode($this->request->getBody(), true);
 
         if (!is_array($body)) {
             throw new BadRequestException('Unable to validate body: Invalid or missing JSON');
@@ -629,7 +627,7 @@ abstract class ApiController extends Controller
     protected function getTextBody(array $rules = []): string
     {
 
-        $body = Request::getBody();
+        $body = $this->request->getBody();
 
         if (!empty($rules)) {
 

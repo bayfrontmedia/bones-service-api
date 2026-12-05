@@ -19,7 +19,6 @@ use Bayfront\BonesService\Orm\Exceptions\DoesNotExistException;
 use Bayfront\BonesService\Orm\Exceptions\InvalidRequestException;
 use Bayfront\BonesService\Orm\Exceptions\UnexpectedException;
 use Bayfront\BonesService\Rbac\Models\TenantInvitationsModel;
-use Bayfront\HttpRequest\Request;
 
 class TenantInvitations extends PrivateApiController implements CrudControllerInterface
 {
@@ -82,7 +81,7 @@ class TenantInvitations extends PrivateApiController implements CrudControllerIn
             'tenant' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getQueryParserRules(), false, $query);
 
@@ -122,7 +121,7 @@ class TenantInvitations extends PrivateApiController implements CrudControllerIn
             'id' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getFieldParserRules(), false, $query);
 

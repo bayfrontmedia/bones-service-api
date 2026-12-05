@@ -16,7 +16,6 @@ use Bayfront\BonesService\Api\Schemas\TenantResource;
 use Bayfront\BonesService\Api\Traits\UsesResourceModel;
 use Bayfront\BonesService\Orm\Exceptions\UnexpectedException;
 use Bayfront\BonesService\Rbac\Models\TenantsModel;
-use Bayfront\HttpRequest\Request;
 use Bayfront\StringHelpers\Str;
 use Bayfront\Validator\Validator;
 
@@ -147,7 +146,7 @@ class Tenants extends PrivateApiController implements CrudControllerInterface
          * Users can always read tenants they belong to.
          */
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getQueryParserRules(), false, $query);
 
@@ -191,7 +190,7 @@ class Tenants extends PrivateApiController implements CrudControllerInterface
             'id' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getFieldParserRules(), false, $query);
 

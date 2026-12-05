@@ -10,7 +10,6 @@ use Bayfront\Bones\Application\Utilities\Constants;
 use Bayfront\Bones\Exceptions\UndefinedConstantException;
 use Bayfront\Bones\Interfaces\FilterSubscriberInterface;
 use Bayfront\BonesService\Api\ApiService;
-use Bayfront\HttpRequest\Request;
 
 class ApiServiceFilters extends FilterSubscriber implements FilterSubscriberInterface
 {
@@ -63,11 +62,11 @@ class ApiServiceFilters extends FilterSubscriber implements FilterSubscriberInte
 
         if ($this->apiService->getConfig('request.meta.enabled') === true
             && in_array(App::environment(), $this->apiService->getConfig('request.meta.env', []))
-            && Request::getQuery($meta_field) == 'true') {
+            && $this->apiService->request->getQuery($meta_field) == 'true') {
 
             $data[$meta_field] = array_merge((array)Arr::get($data, $meta_field, []), $this->apiService->filters->doFilter('api.response.meta', [
                 'version' => $this->apiService->getConfig('version', ''),
-                'client_ip' => Request::getIp(),
+                'client_ip' => $this->apiService->request->getIp(),
                 'request_id' => Constants::isDefined('REQUEST_ID') ? Constants::get('REQUEST_ID') : null,
                 'elapsed' => App::getElapsedTime(),
                 'time' => date('c')

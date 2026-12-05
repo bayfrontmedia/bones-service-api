@@ -28,7 +28,6 @@ use Bayfront\BonesService\Rbac\Exceptions\Authentication\UserNotVerifiedExceptio
 use Bayfront\BonesService\Rbac\Models\UserMetaModel;
 use Bayfront\BonesService\Rbac\Models\UserTokensModel;
 use Bayfront\BonesService\Rbac\User;
-use Bayfront\HttpRequest\Request;
 
 class Auth extends AuthApiController
 {
@@ -58,9 +57,9 @@ class Auth extends AuthApiController
 
         try {
 
-            $access_token = $userTokensModel->createToken($user->getId(), $userTokensModel::TOKEN_TYPE_ACCESS, Request::getIp(), [
-                'referer' => Request::getReferer() ?? '',
-                'user_agent' => Request::getUserAgent() ?? ''
+            $access_token = $userTokensModel->createToken($user->getId(), $userTokensModel::TOKEN_TYPE_ACCESS, $this->request->getIp(), [
+                'referer' => $this->request->getReferer(),
+                'user_agent' => $this->request->getUserAgent()
             ]);
             $jwt = $userTokensModel->readToken($access_token);
 
@@ -69,9 +68,9 @@ class Auth extends AuthApiController
             $this->respond(201, AuthResource::create([
                 'user' => $user->getId(),
                 'access' => $access_token,
-                'refresh' => $userTokensModel->createToken($user->getId(), $userTokensModel::TOKEN_TYPE_REFRESH, Request::getIp(), [
-                    'referer' => Request::getReferer() ?? '',
-                    'user_agent' => Request::getUserAgent() ?? ''
+                'refresh' => $userTokensModel->createToken($user->getId(), $userTokensModel::TOKEN_TYPE_REFRESH, $this->request->getIp(), [
+                    'referer' => $this->request->getReferer(),
+                    'user_agent' => $this->request->getUserAgent()
                 ]),
                 'expires' => Arr::get($jwt, 'exp')
             ]));

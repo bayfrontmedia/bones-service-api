@@ -16,7 +16,6 @@ use Bayfront\BonesService\Api\Traits\UserResource;
 use Bayfront\BonesService\Api\Traits\UsesResourceModel;
 use Bayfront\BonesService\Rbac\Models\UserKeysModel;
 use Bayfront\BonesService\Rbac\Models\UsersModel;
-use Bayfront\HttpRequest\Request;
 
 class UserKeys extends PrivateApiController implements CrudControllerInterface
 {
@@ -79,7 +78,7 @@ class UserKeys extends PrivateApiController implements CrudControllerInterface
             'user' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getQueryParserRules(), false, $query);
 
@@ -118,7 +117,7 @@ class UserKeys extends PrivateApiController implements CrudControllerInterface
             'id' => 'required|uuid'
         ]);
 
-        $query = Request::getQuery();
+        $query = $this->request->getQueryParams();
 
         $this->validateQuery($this->getFieldParserRules(), false, $query);
 

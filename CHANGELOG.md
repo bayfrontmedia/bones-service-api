@@ -19,6 +19,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Updated minimum PHP version to 8.4
+- Added `query` parameter to `listResources` and `readResource` methods of `UsesResourceModel` trait
+  to allow for user-defined query parameters to be passed and avoid tight coupling of the 
+  `Request` class to the `UsesResourceModel` trait
 
 ## [1.8.0] - 2026.10.25
 

@@ -16,7 +16,6 @@ use Bayfront\BonesService\Orm\Exceptions\UnexpectedException;
 use Bayfront\BonesService\Orm\Models\ResourceModel;
 use Bayfront\BonesService\Orm\Utilities\Parsers\FieldParser;
 use Bayfront\BonesService\Orm\Utilities\Parsers\QueryParser;
-use Bayfront\HttpRequest\Request;
 
 trait UsesResourceModel
 {
@@ -205,14 +204,14 @@ trait UsesResourceModel
      *
      * @param ResourceModel $resourceModel
      * @param array $query_filter (Additional filters to apply to query)
+     * @param array $query
      * @return array
      * @throws ApiServiceException
      * @throws BadRequestException
+     * @throws UnexpectedException
      */
-    protected function listResources(ResourceModel $resourceModel, array $query_filter = []): array
+    protected function listResources(ResourceModel $resourceModel, array $query_filter = [], array $query = []): array
     {
-
-        $query = Request::getQuery();
 
         if (!empty($query_filter)) {
 
@@ -307,15 +306,16 @@ trait UsesResourceModel
      *
      * @param ResourceModel $resourceModel
      * @param mixed $primary_key_id
+     * @param array $query
      * @return array
      * @throws ApiServiceException
      * @throws BadRequestException
      * @throws NotFoundException
      */
-    protected function readResource(ResourceModel $resourceModel, mixed $primary_key_id): array
+    protected function readResource(ResourceModel $resourceModel, mixed $primary_key_id, array $query = []): array
     {
 
-        $parser = new FieldParser(Request::getQuery());
+        $parser = new FieldParser($query);
 
         try {
 

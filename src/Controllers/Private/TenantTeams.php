@@ -119,9 +119,7 @@ class TenantTeams extends PrivateApiController implements CrudControllerInterfac
                         ]
                     ],
                     [
-                        'id' => [
-                            'in' => implode(',', Arr::pluck($this->user->getTeams($params['tenant']), 'id'))
-                        ]
+                        'id' => $this->getInFilterRules(Arr::pluck($this->user->getTeams($params['tenant']), 'id'))
                     ]
                 ];
 
@@ -317,9 +315,7 @@ class TenantTeams extends PrivateApiController implements CrudControllerInterfac
                 ]
             ],
             [
-                'id' => [
-                    'in' => implode(',', $user_ids)
-                ]
+                'id' => $this->getInFilterRules($user_ids)
             ]
         ];
 

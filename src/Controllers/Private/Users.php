@@ -464,9 +464,7 @@ class Users extends PrivateApiController implements CrudControllerInterface
 
             $query_filter = [
                 [
-                    'id' => [
-                        'in' => implode(',', $tenant_ids)
-                    ]
+                    'id' => $this->getInFilterRules($tenant_ids)
                 ]
             ];
 

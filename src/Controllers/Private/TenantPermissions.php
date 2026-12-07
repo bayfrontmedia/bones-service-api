@@ -246,9 +246,7 @@ class TenantPermissions extends PrivateApiController implements CrudControllerIn
                 ]
             ],
             [
-                'id' => [
-                    'in' => implode(',', $role_ids)
-                ]
+                'id' => $this->getInFilterRules($role_ids)
             ]
         ];
 

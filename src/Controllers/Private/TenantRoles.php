@@ -119,9 +119,7 @@ class TenantRoles extends PrivateApiController implements CrudControllerInterfac
                         ]
                     ],
                     [
-                        'id' => [
-                            'in' => implode(',', Arr::pluck($this->user->getRoles($params['tenant']), 'id'))
-                        ]
+                        'id' => $this->getInFilterRules(Arr::pluck($this->user->getRoles($params['tenant']), 'id'))
                     ]
                 ];
 
@@ -318,9 +316,7 @@ class TenantRoles extends PrivateApiController implements CrudControllerInterfac
                 ]
             ],
             [
-                'id' => [
-                    'in' => implode(',', $user_ids)
-                ]
+                'id' => $this->getInFilterRules($user_ids)
             ]
         ];
 

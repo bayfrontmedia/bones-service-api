@@ -158,9 +158,7 @@ class Tenants extends PrivateApiController implements CrudControllerInterface
 
                 $query_filter = [
                     [
-                        'id' => [
-                            'in' => implode(',', Arr::pluck($this->user->getTenants(), 'id'))
-                        ]
+                        'id' => $this->getInFilterRules(Arr::pluck($this->user->getTenants(), 'id'))
                     ]
                 ];
 

@@ -16,9 +16,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.0.0] - Upcoming
 
+### Added
+
+- Added `getInFilterRules` method to `UsesResourceModel` trait, which returns filter rules matching
+  no resources when given an empty list of values
+
 ### Changed
 
 - Updated minimum PHP version to 8.4
+- Updated `bayfrontmedia/simple-pdo` dependency to v6 and `bayfrontmedia/route-it` dependency to v4
 - Added `query` parameter to `listResources` and `readResource` methods of `UsesResourceModel` trait
   to allow for user-defined query parameters to be passed and avoid tight coupling of the 
   `Request` class to the `UsesResourceModel` trait

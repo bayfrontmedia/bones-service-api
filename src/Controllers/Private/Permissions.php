@@ -223,9 +223,7 @@ class Permissions extends PrivateApiController implements CrudControllerInterfac
 
         $query_filter = [
             [
-                'id' => [
-                    'in' => implode(',', $tenant_ids)
-                ]
+                'id' => $this->getInFilterRules($tenant_ids)
             ]
         ];
 

@@ -209,9 +209,7 @@ class TenantUsers extends PrivateApiController implements CrudControllerInterfac
 
         $query_filter = [
             [
-                'id' => [
-                    'in' => ''
-                ]
+                'id' => $this->getInFilterRules([])
             ]
         ];
 
@@ -337,9 +335,7 @@ class TenantUsers extends PrivateApiController implements CrudControllerInterfac
                         'fields' => 'tenant_permission',
                         'filter' => [
                             [
-                                'role' => [
-                                    'in' => implode(',', $role_ids)
-                                ]
+                                'role' => $this->getInFilterRules($role_ids)
                             ]
                         ]
                     ]), true);
@@ -360,9 +356,7 @@ class TenantUsers extends PrivateApiController implements CrudControllerInterfac
 
             $query_filter = [
                 [
-                    'id' => [
-                        'in' => implode(',', $permission_ids)
-                    ]
+                    'id' => $this->getInFilterRules($permission_ids)
                 ]
             ];
 

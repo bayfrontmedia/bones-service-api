@@ -75,6 +75,31 @@ trait UsesResourceModel
 
     }
 
+    /**
+     * Get filter rules which match a field against a list of values.
+     *
+     * An empty list of values matches no resources.
+     * (An empty `in` value is an invalid filter.)
+     *
+     * @param array $values
+     * @return array
+     */
+    protected function getInFilterRules(array $values): array
+    {
+
+        if (empty($values)) {
+            return [
+                'null' => true,
+                '!null' => true
+            ];
+        }
+
+        return [
+            'in' => implode(',', $values)
+        ];
+
+    }
+
     /*
      * Exists in ApiController
      */

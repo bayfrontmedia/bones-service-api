@@ -39,7 +39,7 @@
     "bayfrontmedia/php-validator": "^4.1",
     "bayfrontmedia/route-it": "^4.0",
     "bayfrontmedia/simple-pdo": "^6.0",
-    "bayfrontmedia/veil": "dev-v3-dev as 3.0"
+    "bayfrontmedia/veil": "^3.0"
   },
   "autoload": {
     "psr-4": {
@@ -64,13 +64,6 @@
     {
       "type": "path",
       "url": "/Users/john/Documents/dev/github/bayfrontmedia/bones-service-rbac",
-      "options": {
-        "symlink": true
-      }
-    },
-    {
-      "type": "path",
-      "url": "/Users/john/Documents/dev/github/bayfrontmedia/veil",
       "options": {
         "symlink": true
       }

@@ -566,11 +566,11 @@ abstract class ApiController extends Controller
                 if ($cast === 'array') {
                     $data[$field] = json_decode($data[$field], true);
                 } else if ($cast === 'boolean') {
-                    $data[$field] = Sanitize::cast($data[$field], Sanitize::CAST_BOOL);
+                    $data[$field] = Sanitize::bool($data[$field]);
                 } else if ($cast === 'float') {
-                    $data[$field] = Sanitize::cast($data[$field], Sanitize::CAST_FLOAT);
+                    $data[$field] = Sanitize::float($data[$field]);
                 } else if ($cast === 'integer') {
-                    $data[$field] = Sanitize::cast($data[$field], Sanitize::CAST_INT);
+                    $data[$field] = Sanitize::int($data[$field]);
                 } else if ($cast === 'null' && $data[$field] == '') {
                     $data[$field] = null;
                 } else {

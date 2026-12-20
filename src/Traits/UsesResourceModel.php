@@ -148,14 +148,7 @@ trait UsesResourceModel
     private function validateFields(array $fields, ResourceModel $resourceModel, bool $validate_required_fields = false, array $defined_values = [], array $disallowed_fields = []): array
     {
 
-        if (!empty($defined_values)) {
-            $this->validateFieldsDoNotExist($fields, array_keys($defined_values));
-            $fields = array_merge($fields, $defined_values);
-        }
-
-        if ($validate_required_fields === true) {
-            $this->validateFieldsExist($fields, $resourceModel->getRequiredFields());
-        }
+        // Disallowed fields are validated before predefined values are merged
 
         if (!empty($disallowed_fields)) {
             foreach ($disallowed_fields as $field) {
@@ -163,6 +156,15 @@ trait UsesResourceModel
                     throw new BadRequestException('Unable to get fields: Invalid field (' . $field . ')');
                 }
             }
+        }
+
+        if (!empty($defined_values)) {
+            $this->validateFieldsDoNotExist($fields, array_keys($defined_values));
+            $fields = array_merge($fields, $defined_values);
+        }
+
+        if ($validate_required_fields === true) {
+            $this->validateFieldsExist($fields, $resourceModel->getRequiredFields());
         }
 
         return $fields;

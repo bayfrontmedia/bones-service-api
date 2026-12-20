@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities
 
+## [1.9.1] - 2026.12.19
+
+### Fixed
+
+- Fixed `getResourceBody` and `getResourcePostData` methods of `UsesResourceModel` trait throwing a `BadRequestException` when a field in `$disallowed_fields` is also in `$defined_values`
+
 ## [1.9.0] - 2026.12.19
 
 ### Added

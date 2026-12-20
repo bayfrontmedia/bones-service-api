@@ -93,6 +93,44 @@ class UsesResourceModelTest extends TestCase
 
     }
 
+    public function testDisallowedFieldMatchingDefinedValueIsMerged(): void
+    {
+
+        $controller = new ResourceModelController([
+            'name' => 'Name'
+        ]);
+
+        $fields = $controller->body($this->createResourceModel(), true, [
+            'user' => 'user-id'
+        ], [
+            'user'
+        ]);
+
+        $this->assertSame([
+            'name' => 'Name',
+            'user' => 'user-id'
+        ], $fields);
+
+    }
+
+    public function testDisallowedFieldMatchingDefinedValueInBodyThrows(): void
+    {
+
+        $controller = new ResourceModelController([
+            'user' => 'another-user-id',
+            'name' => 'Name'
+        ]);
+
+        $this->expectException(BadRequestException::class);
+
+        $controller->body($this->createResourceModel(), true, [
+            'user' => 'user-id'
+        ], [
+            'user'
+        ]);
+
+    }
+
     public function testDefinedValueInBodyThrows(): void
     {
 

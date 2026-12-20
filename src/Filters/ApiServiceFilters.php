@@ -65,13 +65,13 @@ class ApiServiceFilters extends FilterSubscriber implements FilterSubscriberInte
             && in_array(App::environment(), $this->apiService->getConfig('request.meta.env', []))
             && Request::getQuery($meta_field) == 'true') {
 
-            $data[$meta_field] = array_merge((array)Arr::get($data, $meta_field, []), $this->apiService->filters->doFilter('api.response.meta', [
+            $data[$meta_field] = array_merge((array)Arr::get($data, $meta_field, []), [
                 'version' => $this->apiService->getConfig('version', ''),
                 'client_ip' => Request::getIp(),
                 'request_id' => Constants::isDefined('REQUEST_ID') ? Constants::get('REQUEST_ID') : null,
                 'elapsed' => App::getElapsedTime(),
                 'time' => date('c')
-            ]));
+            ]);
 
             $data[$meta_field] = $this->apiService->filters->doFilter('api.response.meta', $data[$meta_field]);
 

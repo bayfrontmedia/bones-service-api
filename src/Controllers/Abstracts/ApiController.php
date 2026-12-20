@@ -33,6 +33,7 @@ use Bayfront\HttpRequest\Request;
 use Bayfront\HttpResponse\InvalidStatusCodeException;
 use Bayfront\HttpResponse\Response;
 use Bayfront\LeakyBucket\AdapterException;
+use Bayfront\LeakyBucket\AdapterInterface;
 use Bayfront\LeakyBucket\Bucket;
 use Bayfront\LeakyBucket\BucketException;
 use Bayfront\Sanitize\Sanitize;
@@ -229,13 +230,12 @@ abstract class ApiController extends Controller
 
         try {
 
-            /** @var Bucket $bucket */
-            $bucket = App::make('Bayfront\LeakyBucket\Bucket', [
-                'id' => $id,
-                'settings' => [
-                    'capacity' => $limit, // Total bucket capacity
-                    'leak' => $limit // Number of drops to leak per minute
-                ]
+            /** @var AdapterInterface $adapter */
+            $adapter = App::get('Bayfront\LeakyBucket\AdapterInterface');
+
+            $bucket = new Bucket($id, $adapter, [
+                'capacity' => $limit, // Total bucket capacity
+                'leak' => $limit // Number of drops to leak per minute
             ]);
 
         } catch (Exception $e) {
@@ -545,6 +545,10 @@ abstract class ApiController extends Controller
             if (isset($data[$field])) {
 
                 if ($cast === 'array') {
+                    if (!is_string($data[$field])) {
+                        throw new BadRequestException('Unable to validate POST data: Invalid field (' . $field . ')');
+                    }
+
                     $data[$field] = json_decode($data[$field], true);
                 } else if ($cast === 'boolean') {
                     $data[$field] = Sanitize::cast($data[$field], Sanitize::CAST_BOOL);
@@ -668,7 +672,15 @@ abstract class ApiController extends Controller
             $this->response->setStatusCode($status_code)->setHeaders($headers);
 
             if (!empty($data)) { // Only setBody if one exists
-                $this->response->setBody(json_encode($data));
+
+                $body = json_encode($data);
+
+                if ($body === false) {
+                    throw new ApiServiceException('Unable to respond: Unable to encode data (' . json_last_error_msg() . ')');
+                }
+
+                $this->response->setBody($body);
+
             }
 
         } catch (InvalidStatusCodeException) {

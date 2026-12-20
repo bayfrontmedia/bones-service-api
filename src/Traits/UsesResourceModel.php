@@ -159,7 +159,7 @@ trait UsesResourceModel
 
         if (!empty($disallowed_fields)) {
             foreach ($disallowed_fields as $field) {
-                if (isset($body[$field])) {
+                if (array_key_exists($field, $fields)) {
                     throw new BadRequestException('Unable to get fields: Invalid field (' . $field . ')');
                 }
             }
@@ -217,6 +217,10 @@ trait UsesResourceModel
         if (!empty($query_filter)) {
 
             if (isset($query['filter'])) {
+
+                if (!is_string($query['filter'])) {
+                    throw new BadRequestException('Unable to list resource: Invalid filter format');
+                }
 
                 $filter = json_decode($query['filter'], true);
 
@@ -410,7 +414,7 @@ trait UsesResourceModel
         try {
             $result = $resourceModel->list(new QueryParser($query), true);
         } catch (OrmServiceException $e) {
-            throw new ApiServiceException($e->getmessage());
+            throw new ApiServiceException($e->getMessage());
         }
 
         return $result->getCount() > 0;

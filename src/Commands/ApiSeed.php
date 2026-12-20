@@ -9,6 +9,7 @@ use Bayfront\BonesService\Rbac\Models\UsersModel;
 use Bayfront\BonesService\Rbac\RbacService;
 use Bayfront\StringHelpers\Str;
 use Symfony\Component\Console\Command\Command;
+use Symfony\Component\Console\Helper\QuestionHelper;
 use Symfony\Component\Console\Helper\Table;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
@@ -55,10 +56,10 @@ class ApiSeed extends Command
 
         if (!$input->getOption('force')) {
 
+            /** @var QuestionHelper $helper */
             $helper = $this->getHelper('question');
             $question = new ConfirmationQuestion('This action will update the database. Are you sure you wish to continue with this action? [y/n]', false);
 
-            /** @noinspection PhpPossiblePolymorphicInvocationInspection */
             if (!$helper->ask($input, $output, $question)) {
 
                 $output->writeln('<info>API service seeding aborted!</info>');
@@ -115,7 +116,7 @@ class ApiSeed extends Command
 
             $permissions->create([
                 'name' => 'tenant_user_meta:create',
-                'description' => 'Read tenant user meta'
+                'description' => 'Create tenant user meta'
             ]);
 
             $permissions->create([
@@ -186,7 +187,7 @@ class ApiSeed extends Command
 
             $permissions->create([
                 'name' => 'tenant_permissions:read',
-                'description' => 'Delete roles'
+                'description' => 'Read tenant permissions'
             ]);
 
             $permissions->create([

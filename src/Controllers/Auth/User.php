@@ -217,7 +217,6 @@ class User extends AuthApiController
             throw new ApiServiceException('Unexpected error', 0, $e);
         }
 
-        $userMetaModel->deleteTotp($user->getId(), $userMetaModel->totp_meta_key_password);
         $userMetaModel->deleteTotp($user->getId(), $userMetaModel->totp_meta_key_tfa);
 
         $userTokensModel = new UserTokensModel($this->rbacService);

@@ -99,6 +99,10 @@ class ApiServiceEvents extends EventSubscriber implements EventSubscriberInterfa
     public function recreateUserVerificationRequest(OrmResource $user): void
     {
 
+        if ($this->apiService->getConfig('user.verification.enabled') === false) {
+            return;
+        }
+
         $usersModel = new UsersModel($this->apiService->rbacService);
         $usersModel->unverify($user->get('email', ''));
 

@@ -373,6 +373,22 @@ class Users extends PrivateApiController implements CrudControllerInterface
 
         $tenantInvitationsModel = new TenantInvitationsModel($this->rbacService);
 
+        // Ensure invitation belongs to user
+
+        try {
+            $invitation = $tenantInvitationsModel->read($params['id'], [
+                'email'
+            ]);
+        } catch (DoesNotExistException) {
+            throw new NotFoundException();
+        } catch (InvalidRequestException|UnexpectedException $e) {
+            throw new ApiServiceException($e->getMessage(), 0, $e);
+        }
+
+        if (strtolower((string)Arr::get($invitation, 'email', '')) !== strtolower($this->getEmail($params['user']))) {
+            throw new NotFoundException();
+        }
+
         try {
             $tenantInvitationsModel->acceptFromId($params['id']);
         } catch (DoesNotExistException) {

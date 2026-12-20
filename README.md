@@ -6,6 +6,7 @@ API service to be used with the [Bones](https://github.com/bayfrontmedia/bones) 
 - [Author](#author)
 - [Requirements](#requirements)
 - [Installation](#installation)
+- [Tests](#tests)
 - [Documentation](#documentation)
 
 ## License
@@ -21,13 +22,21 @@ This project is open source and available under the [MIT License](LICENSE).
 
 ## Requirements
 
-* PHP >= 8.1 (Tested up to `8.4`)
-* Bones >= 5.3
+* PHP `^8.2` (Tested up to `8.5`)
+* Bones >= 5.3.8
 
 ## Installation
 
 ```
 composer require bayfrontmedia/bones-service-api
+```
+
+## Tests
+
+```shell
+composer install
+composer test
+composer analyse
 ```
 
 ## Documentation

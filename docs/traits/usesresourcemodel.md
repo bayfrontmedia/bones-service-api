@@ -33,7 +33,7 @@ Get [FieldParser](https://github.com/bayfrontmedia/bones-service-orm/blob/master
 
 **Description:**
 
-Get [FieldParser](https://github.com/bayfrontmedia/bones-service-orm/blob/master/docs/utilities/queryparser.md) rules.
+Get [QueryParser](https://github.com/bayfrontmedia/bones-service-orm/blob/master/docs/utilities/queryparser.md) rules.
 
 **Parameters:**
 
@@ -90,7 +90,7 @@ Helpful for scoped resources whose scoped values are set by path parameters.
 
 - `$resourceModel` ([ResourceModel](https://github.com/bayfrontmedia/bones-service-orm/blob/master/docs/models/resourcemodel.md))
 - `$validate_required_fields = false` (bool)
-- `$defined_values = []` (array): Predefined values not allowed to be defined in body
+- `$defined_values = []` (array): Predefined values not allowed to be defined in `POST` data
 - `$disallowed_fields = []` (array)
 - `$cast_fields = []` (array): See [getPostData](../controllers/apicontroller.md#getpostdata)
 
@@ -135,10 +135,12 @@ Returned array keys:
 - `list`: Collection list
 - `config`: Schema configuration array with pagination and aggregate data
 
+When `$query_filter` is defined, it is applied to all results, even when user-defined filters exist in the request query.
+
 **Parameters:**
 
 - `$resourceModel` ([ResourceModel](https://github.com/bayfrontmedia/bones-service-orm/blob/master/docs/models/resourcemodel.md))
-- `$query_filter = []`: Additional filters to apply to query
+- `$query_filter = []` (array): Additional filters to apply to query
 
 **Returns:**
 
@@ -223,8 +225,8 @@ Does resource exist?
 **Parameters:**
 
 - `$resourceModel` ([ResourceModel](https://github.com/bayfrontmedia/bones-service-orm/blob/master/docs/models/resourcemodel.md))
-- `$primary_key_id` (mixed)
-- `$query_filter = []`
+- `$primary_key` (mixed)
+- `$query_filter = []` (array)
 
 **Returns:**
 

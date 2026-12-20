@@ -58,7 +58,7 @@ class ApiService extends Service
             $this->events->addSubscriptions(new ApiServiceEvents($this, $scheduler));
 
         } catch (ServiceException $e) {
-            throw new ApiServiceException('Unable to start ApiService: ' . $e->getMessage(), $e->getCode(), $e->getPrevious());
+            throw new ApiServiceException('Unable to start ApiService: ' . $e->getMessage(), $e->getCode(), $e);
         }
 
         // Enqueue filters
@@ -66,7 +66,7 @@ class ApiService extends Service
         try {
             $this->filters->addSubscriptions(new ApiServiceFilters($this));
         } catch (ServiceException $e) {
-            throw new ApiServiceException('Unable to start ApiService: ' . $e->getMessage(), $e->getCode(), $e->getPrevious());
+            throw new ApiServiceException('Unable to start ApiService: ' . $e->getMessage(), $e->getCode(), $e);
         }
 
         $this->events->doEvent('api.start', $this);

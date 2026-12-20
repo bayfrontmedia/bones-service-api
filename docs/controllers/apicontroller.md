@@ -10,6 +10,7 @@ The `ApiController` contains the following services:
 - [ApiService](../apiservice-class.md) as `$this->apiService`
 - [EventService](https://github.com/bayfrontmedia/bones/blob/master/docs/services/events.md) as `$this->events`
 - [FilterService](https://github.com/bayfrontmedia/bones/blob/master/docs/services/filters.md) as `$this->filters`
+- [RbacService](https://github.com/bayfrontmedia/bones-service-rbac) as `$this->rbacService`
 - [Response](https://github.com/bayfrontmedia/bones/blob/master/docs/services/response.md) as `$this->response`
 
 Properties include:
@@ -32,8 +33,8 @@ Methods include:
 - [validateHasBody](#validatehasbody)
 - [validateFieldsExist](#validatefieldsexist)
 - [validateFieldsDoNotExist](#validatefieldsdonotexist)
-- [getPostData](#getpostdata)
 - [getFormEncodedBody](#getformencodedbody)
+- [getPostData](#getpostdata)
 - [getJsonBody](#getjsonbody)
 - [getTextBody](#gettextbody)
 - [respond](#respond)

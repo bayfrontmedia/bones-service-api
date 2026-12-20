@@ -13,6 +13,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities
 
+## [1.9.0] - 2026.12.19
+
+### Added
+
+- Added tests, static analysis and a GitHub Actions workflow which runs `composer analyse` and `composer test`
+- Added `.gitattributes` file
+
+### Changed
+
+- Updated minimum PHP version to 8.2 and updated dependencies
+- Updated predefined routes to only match UUID path parameters. Requests with a non-UUID ID now return a `404` status instead of `400`
+- Updated `enforceRateLimit` method of `ApiController` to create the `Bucket` instance directly
+- Updated documentation
+
+### Fixed
+
+- Fixed `getResourceBody` and `getResourcePostData` methods of `UsesResourceModel` trait not enforcing `$disallowed_fields`
+- Fixed `api.response.meta` filter being applied twice
+- Fixed user being unverified when their email is updated while user verification is disabled
+- Fixed `ApiServiceException` thrown by `ApiService` constructor not containing the original exception
+- Fixed `listResources` method of `UsesResourceModel` trait causing an unexpected error when `filter` query is not a string
+- Fixed `getPostData` method of `ApiController` causing an unexpected error when casting a non-string field to an array
+- Fixed `respond` method of `ApiController` sending an empty body when data cannot be JSON encoded
+- Fixed `api:seed` console command permission descriptions
+
+### Security
+
+- Fixed users being able to change the user of their API keys and user meta, and the tenant of tenant meta
+- Fixed users being able to accept tenant invitations sent to another email address
+
 ## [1.8.0] - 2026.10.25
 
 ### Changed
@@ -45,7 +75,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Added `getPostMeta` method to `ApiController`
+- Added `getPostData` method to `ApiController`
 
 ### Changed
 

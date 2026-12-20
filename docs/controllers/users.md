@@ -113,7 +113,7 @@ any URL query parameters which may exist.
 
 **Route:**
 
-`GET /users/me/tenant/{:tenant}/permissions`
+`GET /users/me/tenants/{:tenant}/permissions`
 
 **Path parameters:**
 
@@ -408,6 +408,7 @@ List user's tenant invitations.
 **Description:**
 
 Accept tenant invitation.
+The invitation must have been sent to the email address of the user.
 
 **Route:**
 

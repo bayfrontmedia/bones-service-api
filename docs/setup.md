@@ -75,7 +75,7 @@ return [
         'otp' => [ // Authenticate with email + OTP
             'enabled' => App::environment() !== App::ENV_DEV,
             'excluded_domains' => [], // Domains to exclude from OTP requirement (e.g. "example.com")
-            'wait' => 3, // Wait time (in minutes) to wait before creating a new TFA, or 0 to disable
+            'wait' => 3, // Wait time (in minutes) to wait before creating a new OTP, or 0 to disable
             'duration' => 15, // Validity duration (in minutes), 0 for unlimited
             'length' => 6, // Value length
             'type' => RbacService::TOTP_TYPE_NUMERIC, // Value type
@@ -154,9 +154,11 @@ The `request.meta.env` array specifies which app environments to allow this func
 - `identity`: Allow `key` and/or `token` identification methods when authorizing a `PrivateApiController` request.
 The `key` method will check the `X-Api-Key` header for a valid user API key, and the `token` method will check the `Bearer`
 header for a valid access token. (See [PrivateApiController](controllers/privateapicontroller.md))
-- `auth.passsword`: Allow user to authenticate with email + password. The `auth.password.tfa` specifies whether to
+- `auth.password`: Allow user to authenticate with email + password. The `auth.password.tfa` specifies whether to
 issue a TFA (two-factor authentication) code, along with its rules.
 - `auth.otp`: Allow user to authenticate with email + OTP (one-time password), along with its rules.
+  **WARNING:** Users whose email domain is listed in `auth.otp.excluded_domains` are issued tokens using only their email address,
+  without any further verification. Only use this for trusted domains in controlled environments.
 - `auth.refresh`: Allow user to authenticate with a valid refresh token.
 - `meta`: The `meta.tenant` and `meta.user` keys allow for the definition of validation rules
 enforced for different meta resources. Only defined keys will be allowed.
@@ -224,10 +226,11 @@ php bones api:seed user@example.com password --force
 ```
 
 The password is optional. If not provided, one will be created automatically.
+Passwords passed as a command argument may be saved in your shell history.
 
 ## Routes
 
-The API service comes will all the routes necessary to utilize all of its features. 
+The API service comes with all the routes necessary to utilize all of its features. 
 The use of these predefined routes is optional. You can define your own routes and map them to any of the included
 [controller methods](controllers/README.md) you wish.
 
@@ -235,7 +238,7 @@ To use the API service predefined routes, add the following to an `app.bootstrap
 when defining your routes:
 
 ```php
-use Bayfront\BonesService\Api\Utilities\ApiRoutes
+use Bayfront\BonesService\Api\Utilities\ApiRoutes;
 
 ApiRoutes::define($this->router, '/api/v1');
 ```
@@ -256,9 +259,9 @@ The suggested events are:
 
 - `api.auth.otp`
 - `api.auth.password.tfa`
-- `api.user.password.request`
+- `api.user.password_request`
 - `rbac.user.password.updated`
-- `api.user.verification.request`
+- `api.user.verification_request`
 - `rbac.user.verified`
 - `rbac.tenant.invitation.created`
 - `rbac.tenant.invitation.accepted`
@@ -267,6 +270,14 @@ The suggested events are:
 
 The API service handles all the [recommended scheduled jobs](https://github.com/bayfrontmedia/bones-service-rbac/blob/master/docs/setup.md#scheduled-jobs) 
 by the RBAC service except pruning soft-deleted resources.
+
+The following jobs are scheduled by the API service (see [events](events.md)):
+
+- `delete-expired-totps`: Every 30 minutes
+- `delete-expired-tokens`: Every 30 minutes
+- `delete-expired-invitations`: Every 12 hours
+- `delete-expired-keys`: Every 12 hours
+- `delete-unverified-users`: Daily, only if RBAC users require verification and `user.unverified.expiration` is greater than `0`
 
 Therefore, the following scheduled jobs should be created at the app-level:
 

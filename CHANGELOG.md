@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities
 
+## [1.9.3] - 2026.12.22
+
+### Fixed
+
+- Fixed `delete-unverified-users` scheduled job using `user.unverified.expiration` as seconds instead of minutes, causing unverified users to be deleted too early
+
 ## [1.9.2] - 2026.12.22
 
 ### Changed

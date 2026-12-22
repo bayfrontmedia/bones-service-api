@@ -280,7 +280,7 @@ class ApiServiceEvents extends EventSubscriber implements EventSubscriberInterfa
             $this->scheduler->call('delete-unverified-users', function () {
 
                 $usersModel = new UsersModel($this->apiService->rbacService);
-                $usersModel->deleteUnverified(time() - (int)$this->apiService->getConfig('user.unverified.expiration', 0), (bool)$this->apiService->getConfig('user.unverified.new_only', true));
+                $usersModel->deleteUnverified(time() - ((int)$this->apiService->getConfig('user.unverified.expiration', 0) * 60), (bool)$this->apiService->getConfig('user.unverified.new_only', true));
 
                 $this->apiService->events->doEvent('api.event.delete_unverified_users');
 

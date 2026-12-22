@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities
 
+## [1.9.2] - 2026.12.22
+
+### Changed
+
+- Updated PHPStan tests to be compatible with Bones `v5.4.0`
+
 ## [1.9.1] - 2026.12.19
 
 ### Fixed

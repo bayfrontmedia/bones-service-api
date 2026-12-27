@@ -65,7 +65,7 @@ class TenantRolePermissions extends PrivateApiController implements CrudControll
             'role' => $params['role']
         ]);
 
-        if (isset($body['permission']) && !$this->tenantResourceExists(new TenantPermissionsModel($this->rbacService), $params['tenant'], $body['permission'])) {
+        if (is_string($body['tenant_permission'] ?? null) && !$this->tenantResourceExists(new TenantPermissionsModel($this->rbacService), $params['tenant'], $body['tenant_permission'])) {
             throw new BadRequestException('Invalid permission');
         }
 

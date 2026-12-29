@@ -15,6 +15,7 @@ class CursorPaginationObject implements SchemaInterface
     {
         $keys = [
             'results.current',
+            'results.has_more',
             'cursor.first',
             'cursor.last'
         ];

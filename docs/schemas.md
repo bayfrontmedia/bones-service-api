@@ -86,7 +86,8 @@ For more information, see [getAggregate](https://github.com/bayfrontmedia/bones-
 ```json
 {
   "results": {
-    "current": 10
+    "current": 10,
+    "has_more": true
   },
   "cursor": {
     "first": "ENCODED_STRING",
@@ -95,11 +96,14 @@ For more information, see [getAggregate](https://github.com/bayfrontmedia/bones-
 }
 ```
 
-| Field             | Type     | Description                       |
-|-------------------|----------|-----------------------------------|
-| `results.current` | `int`    | Number of results returned        |
-| `cursor.first`    | `string` | Cursor of first returned resource |
-| `cursor.last`     | `string` | Cursor of last returned resource  |
+| Field              | Type     | Description                                       |
+|--------------------|----------|---------------------------------------------------|
+| `results.current`  | `int`    | Number of results returned                        |
+| `results.has_more` | `bool`   | Do more results exist in the requested direction? |
+| `cursor.first`     | `string` | Cursor of first returned resource                 |
+| `cursor.last`      | `string` | Cursor of last returned resource                  |
+
+`results.has_more` is only returned with the `bones-service-orm` package `^1.10.0`.
 
 ## ErrorResource
 

@@ -13,6 +13,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `Fixed` for any bug fixes.
 - `Security` in case of vulnerabilities
 
+## [1.10.0] - 2026.12.29
+
+### Added
+
+- Added `results.has_more` to `CursorPaginationObject`, when provided by `bones-service-orm`
+
 ## [1.9.4] - 2026.12.27
 
 ### Fixed
